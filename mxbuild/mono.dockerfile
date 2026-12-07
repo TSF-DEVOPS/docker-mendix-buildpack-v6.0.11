@@ -13,8 +13,9 @@ ENV USER_UID=${USER_UID}
 COPY --chown=0:0 mono/xamarin.gpg /etc/pki/rpm-gpg/RPM-GPG-KEY-mono-centos8-stable
 COPY --chown=0:0 mono/mono-centos8-stable.repo /etc/yum.repos.d/mono-centos8-stable.repo
 
-# Install mono and common prerequisites
 RUN rpm -ivh https://dl.fedoraproject.org/pub/epel/epel-release-latest-8.noarch.rpm &&\
+   sed -i 's|^metalink=|#metalink=|g' /etc/yum.repos.d/epel*.repo && \
+   sed -i 's|^#baseurl=.*|baseurl=https://dl.fedoraproject.org/pub/epel/$releasever/Everything/$basearch|g' /etc/yum.repos.d/epel*.repo && \
     microdnf update -y && \
     microdnf install -y glibc-langpack-en openssl fontconfig tzdata-java mono-core-5.20.1.34 libgdiplus0 libicu tar jq \
         java-11-openjdk-devel java-17-openjdk-devel java-21-openjdk-devel && \
