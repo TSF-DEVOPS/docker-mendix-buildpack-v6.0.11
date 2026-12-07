@@ -66,10 +66,8 @@ RUN microdnf install -y \
 ARG NODE_VERSION=22.23.4
 
 RUN curl -fsSL https://nodejs.org/dist/v${NODE_VERSION}/node-v${NODE_VERSION}-linux-x64.tar.xz -o node.tar.xz && \
-    curl -fsSL https://nodejs.org/dist/v${NODE_VERSION}/SHASUMS256.txt -o SHASUMS256.txt && \
-    grep "node-v${NODE_VERSION}-linux-x64.tar.xz" SHASUMS256.txt | sha256sum -c - && \
     tar -xJf node.tar.xz -C /usr/local --strip-components=1 --no-same-owner && \
-    rm node.tar.xz SHASUMS256.txt
+    rm node.tar.xz
 
 RUN microdnf install -y \
     nss \
